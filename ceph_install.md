@@ -6,6 +6,8 @@
 ## 预检
 
 ### repo 源
+#### ceph-deploy
+(1)创建 yum 文件
 ```
 cat >/etc/yum.repos.d/ceph.repo << EOF
 [ceph-noarch]
@@ -16,4 +18,8 @@ gpgcheck=1
 type=rpm-md
 gpgkey=https://download.ceph.com/keys/release.asc
 EOF
+```
+(2) 安装 ceph-deploy
+```
+yum install -y ceph-deploy
 ```
