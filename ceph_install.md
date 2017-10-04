@@ -6,17 +6,35 @@
 ## 1 预检
 
 ### 1.1 ceph-deploy 部署工具的安装
-(1)创建 yum 文件
+(1)创建 yum 文件【此文件还用于安装ceph安装包时使用】
 ```
 cat >/etc/yum.repos.d/ceph.repo << EOF
-[ceph-noarch]
-name=Ceph noarch packages
-baseurl=https://download.ceph.com/rpm/el7/noarch
+[Ceph]
+name=Ceph packages for $basearch
+baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/$basearch
 enabled=1
-gpgcheck=1
+gpgcheck=0
 type=rpm-md
-gpgkey=https://download.ceph.com/keys/release.asc
-EOF
+gpgkey=https://mirrors.163.com/ceph/keys/release.asc
+priority=1
+
+[Ceph-noarch]
+name=Ceph noarch packages
+baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/noarch
+enabled=1
+gpgcheck=0
+type=rpm-md
+gpgkey=https://mirrors.163.com/ceph/keys/release.asc
+priority=1
+
+[ceph-source]
+name=Ceph source packages
+baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/SRPMS
+enabled=1
+gpgcheck=0
+type=rpm-md
+gpgkey=https://mirrors.163.com/ceph/keys/release.asc
+priority=1
 ```
 (2) 安装 ceph-deploy
 ```
