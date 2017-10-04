@@ -3,9 +3,9 @@
 * [ceph 安装(官方-english)](http://ceph.com/install/)
 * [ceph 安装(中文)](http://docs.ceph.org.cn/start/)
 
-## 预检
+## 1 预检
 
-### ceph-deploy
+### 1.1 ceph-deploy
 (1)创建 yum 文件
 ```
 cat >/etc/yum.repos.d/ceph.repo << EOF
@@ -20,10 +20,17 @@ EOF
 ```
 (2) 安装 ceph-deploy
 ```
-yum install -y ceph-deploy
+#yum install -y ceph-deploy
 ```
-### CEPH 节点安装
-#### 安装 NTP
+(3) 配置各个 hosts 文件
+```
+#cat /etc/hosts
+192.168.1.2 node1
+192.168.1.2 node2
+192.168.1.3 node3 
+```
+### 1.2 CEPH 节点安装
+#### 1.2.1 安装 NTP
 ```
 #yum install -y ntp ntpdate ntp-doc
 ```
