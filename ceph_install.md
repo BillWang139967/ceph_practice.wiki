@@ -91,6 +91,12 @@ ssh-copy-id {username}@node3
        Hostname node3
        User {username}
 ```
+
+然后
+
+```
+chmod 600 ~/.ssh/config
+```
 ## 2 Ceph 安装
 登录管理节点，新建一个工作目录 ceph，后面所有操作都在此目录下进行，ceph-deploy 工具会在此目录产生各个配置文件，并对所有节点进行安装配置。
 
