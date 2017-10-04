@@ -31,8 +31,9 @@ yum install -y ceph-deploy
 ceph-deploy 工具必须以普通用户登录 Ceph 节点，且此用户拥有无密码使用 sudo 的权限，因为它需要在安装软件及配置文件的过程中，不必输入密码。
 
 ```
-#useradd -d /home/ceph -m ceph
-#passwd ceph                          # 设置 ceph 的密码
-#echo "ceph ALL = (root) NOPASSWD:ALL" > /etc/sudoers.d/ceph
-#chmod 0440 /etc/sudoers.d/ceph
+#username=meetbill
+#useradd -d /home/${username} -m ${username}
+#passwd ${username}                          # 设置 ceph 的密码
+#echo "${username} ALL = (root) NOPASSWD:ALL" > /etc/sudoers.d/${username}
+#chmod 0440 /etc/sudoers.d/${username}
 ```
