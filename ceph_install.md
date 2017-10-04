@@ -49,3 +49,5 @@ ceph-deploy 工具必须以普通用户登录 Ceph 节点，且此用户拥有�
 #echo "${username} ALL = (root) NOPASSWD:ALL" > /etc/sudoers.d/${username}
 #chmod 0440 /etc/sudoers.d/${username}
 ```
+## 2 存储集群快速入门
+### 2.1 创建集群
