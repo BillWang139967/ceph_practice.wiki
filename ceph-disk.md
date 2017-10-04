@@ -1,5 +1,23 @@
 ## CEPH-DISK – CEPH 的硬盘管理工具
-
+ 
+<!-- vim-markdown-toc GFM -->
+* [1 提纲](#1-提纲)
+* [2 描述](#2-描述)
+* [3 子命令](#3-子命令)
+    * [3.1 PREPARE](#31-prepare)
+    * [3.2 ACTIVATE](#32-activate)
+    * [3.3 ACTIVATE-JOURNAL](#33-activate-journal)
+    * [3.4 ACTIVATE-ALL](#34-activate-all)
+    * [3.5 LIST](#35-list)
+    * [3.6 SUPPRESS-ACTIVATE](#36-suppress-activate)
+    * [3.7 UNSUPPRESS-ACTIVATE](#37-unsuppress-activate)
+    * [3.8 DEACTIVATE](#38-deactivate)
+    * [3.9 DESTROY](#39-destroy)
+    * [3.10 ZAP](#310-zap)
+* [4 使用范围](#4-使用范围)                                                                                                                                                                    
+* [5 日常使用](#5-日常使用)
+ 
+<!-- vim-markdown-toc -->
 ## 1 提纲
 ```
 ceph-disk prepare [–cluster clustername] [–cluster-uuid uuid] [–fs-type xfs|ext4|btrfs] [data-path] [journal-path]
