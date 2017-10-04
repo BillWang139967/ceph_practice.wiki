@@ -35,6 +35,7 @@ gpgcheck=0
 type=rpm-md
 gpgkey=https://mirrors.163.com/ceph/keys/release.asc
 priority=1
+EOF
 ```
 (2) 安装 ceph-deploy
 ```
@@ -78,6 +79,7 @@ gpgcheck=0
 type=rpm-md
 gpgkey=https://mirrors.163.com/ceph/keys/release.asc
 priority=1
+EOF
 ```
 #### 1.2.2 安装 NTP
 ```
