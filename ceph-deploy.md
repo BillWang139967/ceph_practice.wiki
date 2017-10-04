@@ -9,6 +9,10 @@
     * [3.4 MON](#34-mon)
     * [3.5 GATHERKEYS](#35-gatherkeys)
     * [3.6 DISK](#36-disk)
+        * [list 罗列硬盘分区和 Ceph OSD](#list-罗列硬盘分区和-ceph-osd)
+        * [prepare 创建分区](#prepare-创建分区)
+        * [activate 激活 Ceph OSD](#activate-激活-ceph-osd)
+        * [zap 擦除设备](#zap-擦除设备)
     * [3.7 OSD](#37-osd)
     * [3.8 ADMIN](#38-admin)
     * [3.9 CONFIG](#39-config)
@@ -139,7 +143,7 @@ ceph-deploy gatherkeys [HOST] [HOST...]
 
 管理远程主机上的硬盘，实际上它会调用 ceph-disk 工具及其子命令来管理硬盘。
 
-list 子命令罗列硬盘分区和 Ceph OSD 。
+#### list 罗列硬盘分区和 Ceph OSD 
 
 用法：
 ```
@@ -147,7 +151,9 @@ ceph-deploy disk list [HOST:[DISK]]
 ```
 这里的 [HOST] 是节点的主机名、 [DISK] 是硬盘名称或路径。
 
-prepare 子命令用于预处理 Ceph OSD 所需的目录、硬盘或驱动器。它会创建 GPT 分区、用 Ceph 的类型 UUID 标记分区、创建文件系统、把文件系统标记为可接收 Ceph 数据、使用日志硬盘的整个分区并新增一分区。
+#### prepare 创建分区
+
+用于预处理 Ceph OSD 所需的目录、硬盘或驱动器。它会创建 GPT 分区、用 Ceph 的类型 UUID 标记分区、创建文件系统、把文件系统标记为可接收 Ceph 数据、使用日志硬盘的整个分区并新增一分区。
 
 用法：
 ```
@@ -155,7 +161,9 @@ ceph-deploy disk prepare [HOST:[DISK]]
 ```
 这里的 [HOST] 是节点主机名， [DISK] 是硬盘名或路径。
 
-activate 子命令用于激活 Ceph OSD 。它会把卷挂载到一个临时位置、分配 OSD 惟一标识符（如有必要）、重新挂载到正确位置 /var/lib/ceph/osd/$cluster-$id 并启动 ceph-osd 。此 OSD 可由 udev （当它探测到 OSD GPT 分区类型时）或 ceph 服务启动命令 ceph disk activate-all 激活。
+#### activate 激活 Ceph OSD 
+
+它会把卷挂载到一个临时位置、分配 OSD 惟一标识符（如有必要）、重新挂载到正确位置 /var/lib/ceph/osd/$cluster-$id 并启动 ceph-osd 。此 OSD 可由 udev （当它探测到 OSD GPT 分区类型时）或 ceph 服务启动命令 ceph disk activate-all 激活。
 
 用法：
 ```
@@ -163,7 +171,9 @@ ceph-deploy disk activate [HOST:[DISK]]
 ```
 这里的 [HOST] 是节点主机名， [DISK] 是硬盘名或路径。
 
-zap 子命令可用于杀死、擦除、销毁一设备的分区表和内容。实际上它用 sgdisk 加 --zap-all 选项来销毁 GPT 和 MBR 数据结构，这样才能重新分区；然后用 --mbrtogpt 选项把 MBR 或 BSD 格式的分区转换为 GPT 格式。现在就可以执行 prepare 子命令来新建 GPT 分区了。
+#### zap 擦除设备
+
+可用于杀死、擦除、销毁一设备的分区表和内容。实际上它用 sgdisk 加 --zap-all 选项来销毁 GPT 和 MBR 数据结构，这样才能重新分区；然后用 --mbrtogpt 选项把 MBR 或 BSD 格式的分区转换为 GPT 格式。现在就可以执行 prepare 子命令来新建 GPT 分区了。
 
 用法：
 ```
