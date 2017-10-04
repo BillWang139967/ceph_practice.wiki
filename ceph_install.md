@@ -131,53 +131,32 @@ ssh-copy-id {username}@node3
 chmod 600 ~/.ssh/config
 ```
 ## 2 Ceph 安装
-登录管理节点，新建一个工作目录 ceph，后面所有操作都在此目录下进行，ceph-deploy 工具会在此目录产生各个配置文件，并对所有节点进行安装配置。
+登录管理节点，新建一个工作目录 my-cluster，后面所有操作都在此目录下进行，ceph-deploy 工具会在此目录产生各个配置文件，并对所有节点进行安装配置。
 
-### 生成监视器啊密钥
-生成一个文件系统 ID (FSID)
+### 2.1 创建集群
+```
+命令:ceph-deploy new {ceph-node}
+实例:ceph-deploy new node1
+```
+### 2.2 安装 ceph 软件
+```
+命令:ceph-deploy install {ceph-node} [{ceph-node}]
+实例:ceph-deploy install node1 node2 node3
+```
 
-    ceph-deploy purgedata {ceph-node} [{ceph-node}]
-    ceph-deploy forgetkeys
+#### 2.3 配置初始 monitor(s)、并收集所有密钥：
+```
+ceph-deploy mon create-initial
+```
+完成上述操作后，当前目录里应该会出现这些密钥环：
+```
+{cluster-name}.client.admin.keyring
+{cluster-name}.bootstrap-osd.keyring
+{cluster-name}.bootstrap-mds.keyring
+{cluster-name}.bootstrap-rgw.keyring
+```
 
-### 创建集群
-
-    ceph-deploy new {ceph-node}
-
-### 安装 ceph 软件
-
-    ceph-deploy install {ceph-node} [{ceph-node}]
-
-### 组建 mon 集群
-
-    ceph-deploy mon create {ceph-node}
-
-启动 mon 进程：
-
-    ceph-deploy mon create-initial
-
-### 收集密钥
-
-    ceph-deploy gatherkeys {ceph-node}
-
-### 安装 OSD
-准备 OSD
-
-    ceph-deploy osd prepare {ceph-node}:/path/to/directory
-
-激活 OSD
-
-    ceph-deploy osd activate {ceph-node}:/path/to/directory
-
-### 复制 ceph 配置文件和 key 文件到各个节点
-
-    ceph-deploy admin {ceph-node}
-
-### 检查健康情况
-
-    ceph health
-
-返回 active + clean 状态。
-
-### 安装 MDS
-
-    ceph-deploy mds create {ceph-node}
+#### 2.4 分发 key 到 admin 和 ceph 节点
+```
+ceph-deploy admin node1 node2 node3
+``` 
