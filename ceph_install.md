@@ -29,6 +29,11 @@ EOF
 192.168.1.2 node2
 192.168.1.3 node3 
 ```
+(4) 关掉 selinux
+```
+#sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config
+#setenforce 0
+```
 ### 1.2 CEPH 节点安装
 #### 1.2.1 安装 NTP
 ```
