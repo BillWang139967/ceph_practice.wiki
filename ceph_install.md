@@ -10,8 +10,8 @@
 ```
 cat >/etc/yum.repos.d/ceph.repo << EOF
 [Ceph]
-name=Ceph packages for $basearch
-baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/$basearch
+name=Ceph packages for \$basearch
+baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/\$basearch
 enabled=1
 gpgcheck=0
 type=rpm-md
@@ -54,8 +54,8 @@ EOF
 ```
 cat >/etc/yum.repos.d/ceph.repo << EOF
 [Ceph]
-name=Ceph packages for $basearch
-baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/$basearch
+name=Ceph packages for \$basearch
+baseurl=http://mirrors.163.com/ceph/rpm-jewel/el7/\$basearch
 enabled=1
 gpgcheck=0
 type=rpm-md
