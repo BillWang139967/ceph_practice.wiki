@@ -4,4 +4,5 @@ Welcome to the ceph_practice wiki!
 
 ## ceph tools
 
+> * [ceph-deploy](https://github.com/BillWang139967/ceph_practice/wiki/ceph-deploy)
 > * [ceph-disk](https://github.com/BillWang139967/ceph_practice/wiki/ceph-disk)
