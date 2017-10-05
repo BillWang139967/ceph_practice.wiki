@@ -160,3 +160,19 @@ ceph-deploy mon create-initial
 ```
 ceph-deploy admin node1 node2 node3
 ``` 
+#### 2.5 创建 osd
+```
+用法:ceph-deploy osd create {ceph-node}:{device}
+例子:ceph-deploy osd create node1:vdb node2:vdb node3:vdb
+```
+虚拟机创建虚拟硬盘时需要创建10G以上的磁盘，因为建立osd 时会划分两个分区，有一个分区占用5G空间
+
+#### 2.6 检查 cluster 状态
+```
+ssh node1 sudo ceph health
+```
+Your cluster should report HEALTH_OK. You can view a more complete cluster status with:
+或者
+```
+ssh node1 sudo ceph -s
+```
