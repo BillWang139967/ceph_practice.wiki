@@ -144,7 +144,7 @@ chmod 600 ~/.ssh/config
 实例:ceph-deploy install node1 node2 node3
 ```
 
-#### 2.3 配置初始 monitor(s)、并收集所有密钥：
+### 2.3 配置初始 monitor(s)、并收集所有密钥：
 ```
 ceph-deploy mon create-initial
 ```
@@ -156,18 +156,18 @@ ceph-deploy mon create-initial
 {cluster-name}.bootstrap-rgw.keyring
 ```
 
-#### 2.4 分发 key 到 admin 和 ceph 节点
+### 2.4 分发 key 到 admin 和 ceph 节点
 ```
 ceph-deploy admin node1 node2 node3
 ``` 
-#### 2.5 创建 osd
+### 2.5 创建 osd
 ```
 用法:ceph-deploy osd create {ceph-node}:{device}
 例子:ceph-deploy osd create node1:vdb node2:vdb node3:vdb
 ```
 虚拟机创建虚拟硬盘时需要创建10G以上的磁盘，因为建立osd 时会划分两个分区，有一个分区占用5G空间
 
-#### 2.6 检查 cluster 状态
+### 2.6 检查 cluster 状态
 ```
 ssh node1 sudo ceph health
 ```
