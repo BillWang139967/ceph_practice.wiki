@@ -14,6 +14,10 @@
         * [activate 激活 Ceph OSD](#activate-激活-ceph-osd)
         * [zap 擦除设备](#zap-擦除设备)
     * [3.7 OSD](#37-osd)
+        * [prepare 用于预处理用作 Ceph OSD 的目录或硬盘或驱动器](#prepare-用于预处理用作-ceph-osd-的目录或硬盘或驱动器)
+        * [activate 用于可激活用 prepare 子命令预处理过的 OSD](#activate-用于可激活用-prepare-子命令预处理过的-osd)
+        * [create 使用 prepare 和 activate 子命令创建 OSD](#create-使用-prepare-和-activate-子命令创建-osd)
+        * [list 子命令可罗列磁盘分区和 Ceph OSD 且打印 OSD 元数据](#list-子命令可罗列磁盘分区和-ceph-osd-且打印-osd-元数据)
     * [3.8 ADMIN](#38-admin)
     * [3.9 CONFIG](#39-config)
     * [3.10 UNINSTALL](#310-uninstall)
@@ -185,25 +189,30 @@ ceph-deploy disk zap [HOST:[DISK]]
 
 用于管理 OSD ，预处理远程主机上的数据盘。 osd 用几个子命令管理 OSD 。
 
-prepare 子命令用于预处理用作 Ceph OSD 的目录、硬盘或驱动器。它会先检查将要创建的多个 OSD 、并且在可能会超过建议值时发出警告，超过系统允许的最大 PID 数时会产生问题；然后读取集群的 bootstrap-osd 密钥，或没找到时生成一个自举引导密钥；然后调用 ceph-disk 工具的 prepare 子命令预处理硬盘、日志并在目标主机上部署 OSD 。预处理完成后，它会给 OSD 一些时间处理自身事务，并检查任何可能错误，发现的话报告给用户。
+#### prepare 用于预处理用作 Ceph OSD 的目录或硬盘或驱动器
+
+它会先检查将要创建的多个 OSD 、并且在可能会超过建议值时发出警告，超过系统允许的最大 PID 数时会产生问题；然后读取集群的 bootstrap-osd 密钥，或没找到时生成一个自举引导密钥；然后调用 ceph-disk 工具的 prepare 子命令预处理硬盘、日志并在目标主机上部署 OSD 。预处理完成后，它会给 OSD 一些时间处理自身事务，并检查任何可能错误，发现的话报告给用户。
 
 用法：
 ```
 ceph-deploy osd prepare HOST:DISK[:JOURNAL] [HOST:DISK[:JOURNAL]...]
 ```
-activate 子命令可激活用 prepare 子命令预处理过的 OSD 。实际上它是基于发行版的 init 类型执行 ceph-disk 工具的 activate 子命令来激活 OSD 的。激活后，它会给 OSD 一些时间让它启动，然后检查任何可能错误，发现的话报告给用户。它会检查预处理过的 OSD 状态、检查 OSD 树、确保这些 OSD 已启动且在运行。
+#### activate 用于可激活用 prepare 子命令预处理过的 OSD
+实际上它是基于发行版的 init 类型执行 ceph-disk 工具的 activate 子命令来激活 OSD 的。激活后，它会给 OSD 一些时间让它启动，然后检查任何可能错误，发现的话报告给用户。它会检查预处理过的 OSD 状态、检查 OSD 树、确保这些 OSD 已启动且在运行。
 
 用法：
 ```
 ceph-deploy osd activate HOST:DISK[:JOURNAL] [HOST:DISK[:JOURNAL]...]
 ```
-create 子命令用 prepare 和 activate 子命令创建 OSD 。
+#### create 使用 prepare 和 activate 子命令创建 OSD
 
 用法：
 ```
 ceph-deploy osd create HOST:DISK[:JOURNAL] [HOST:DISK[:JOURNAL]...]
 ```
-list 子命令可罗列磁盘分区、 Ceph OSD 且打印 OSD 元数据。它要先从监视器主机获取 OSD 树、根据 ceph-disk-list 的输出匹配 OSD 名字以获取挂载点、从文件读取元数据、检查是否存在日志路径、此 OSD 是否在 OSD 树里并打印 OSD 元数据。
+#### list 子命令可罗列磁盘分区和 Ceph OSD 且打印 OSD 元数据
+
+它要先从监视器主机获取 OSD 树、根据 ceph-disk-list 的输出匹配 OSD 名字以获取挂载点、从文件读取元数据、检查是否存在日志路径、此 OSD 是否在 OSD 树里并打印 OSD 元数据。
 
 用法：
 ```
