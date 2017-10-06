@@ -13,7 +13,7 @@ ceph -s --name client.rbd
 ### 2 创建 rbd
 
 ```
-rbd create rbd1
+rbd create rbd1 --size 10240
 rbd ls
 rbd info rbd1
 ```
