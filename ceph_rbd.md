@@ -8,7 +8,7 @@
 ``` 
 
 ### 1 创建 client 用户
-
+客户机需要 Ceph 密钥去访问 Ceph 集群，Ceph 集群创建了一个默认用户 `client.admin` ,但不建议将 `client.admin` 共享到所有其他客户都按节点。所以创建一个新的 Ceph 用户去访问特定的存储池
 ```
 #sudo ceph auth get-or-create client.rbd mon 'allow r' osd 'allow class-readobject_prefix rbd_children,allow rwx pool-rbd'
 ```
