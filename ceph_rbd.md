@@ -1,4 +1,11 @@
 ## ceph 块存储
+### 0 客户端机器上安装 ceph 环境
+在 mon 节点上进行操作
+```
+#username=meetbill
+#ssh-copy-id ${username}@client-node1
+#ceph-deploy install client-node1
+``` 
 
 ### 1 创建 client 用户
 
