@@ -13,7 +13,29 @@ ceph -s --name client.rbd
 ### 2 创建 rbd
 
 ```
-rbd create rbd1 --size 10240
+rbd create rbd1 --size 10240 --image-feature layering
 rbd ls
 rbd info rbd1
 ```
+注:创建 rbd 的时候，需要设置镜像特性(Linux kernel 3.10 只支持layering)，否则映射块设备的时候会报错(rbd sysfs write failed)
+
+镜像特性如下
+> * layering: 支持分层
+> * exclusive-lock: 支持独占锁
+> * object-map: 支持对象映射（依赖 exclusive-lock ）
+> * fast-diff: 快速计算差异（依赖 object-map ）
+> * deep-flatten: 支持快照扁平化操作
+> * journaling: 支持记录 IO 操作（依赖独占锁）
+> * striping: 支持条带化 v2
+
+### 3 映射块设备
+
+```
+rbd map rbd2
+```
+
+### 4 检查被映射的设备
+```
+rbd showmapped
+```
+### 5 格式化及挂载
