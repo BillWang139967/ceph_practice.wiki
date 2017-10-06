@@ -10,12 +10,13 @@
 ceph -s --name client.rbd
 ```
 
-### 2 创建 rbd
+下面命令操作时需要将`中括号[]`去掉
 
+### 2 创建 rbd
 ```
-rbd create rbd1 --size 10240 --image-feature layering
-rbd ls
-rbd info rbd1
+rbd create rbd1 --size 10240 --image-feature layering [--name client.rbd]
+rbd ls [--name client.rbd]
+rbd info rbd1 [--name client.rbd]
 ```
 注:创建 rbd 的时候，需要设置镜像特性(Linux kernel 3.10 只支持layering)，否则映射块设备的时候会报错(rbd sysfs write failed)
 
@@ -31,11 +32,11 @@ rbd info rbd1
 ### 3 映射块设备
 
 ```
-rbd map rbd2
+rbd map rbd2 [--name client.rbd]
 ```
 
 ### 4 检查被映射的设备
 ```
-rbd showmapped
+rbd showmapped [--name client.rbd]
 ```
 ### 5 格式化及挂载
