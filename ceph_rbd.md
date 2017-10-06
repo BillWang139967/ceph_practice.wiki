@@ -15,4 +15,5 @@ ceph -s --name client.rbd
 ```
 rbd create rbd1
 rbd ls
+rbd info rbd1
 ```
