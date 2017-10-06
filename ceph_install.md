@@ -49,7 +49,12 @@ EOF
 192.168.1.3 node3 
 ```
 ### 1.2 CEPH 节点准备(每个节点)
-#### 1.2.1 设置 ceph 源
+#### 1.2.1 设置主机名
+```
+hostnamectl set-hostname  node1
+```
+node2,node3 与上述命令类似
+#### 1.2.2 设置 ceph 源
 
 ```
 cat >/etc/yum.repos.d/ceph.repo << EOF
@@ -81,16 +86,16 @@ gpgkey=https://mirrors.163.com/ceph/keys/release.asc
 priority=1
 EOF
 ```
-#### 1.2.2 安装 NTP
+#### 1.2.3 安装 NTP
 ```
 #yum install -y ntp ntpdate ntp-doc
 ```
-#### 1.2.3 关掉 selinux
+#### 1.2.4 关掉 selinux
 ```
 #sed -i 's/SELINUX=enforcing/SELINUX=disabled/g' /etc/selinux/config
 #setenforce 0
 ```
-#### 1.2.4 创建部署 CEPH 的用户
+#### 1.2.5 创建部署 CEPH 的用户
 ceph-deploy 工具必须以普通用户登录 Ceph 节点，且此用户拥有无密码使用 sudo 的权限，因为它需要在安装软件及配置文件的过程中，不必输入密码。
 
 ```
