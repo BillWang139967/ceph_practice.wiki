@@ -9,3 +9,10 @@
 ```
 ceph -s --name client.rbd
 ```
+
+### 2 创建 rbd
+
+```
+rbd create rbd1
+rbd ls
+```
