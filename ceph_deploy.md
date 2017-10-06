@@ -235,9 +235,9 @@ ceph-deploy admin [HOST] [HOST...]
 
 用法：
 ```
-ceph-deploy push [HOST] [HOST...]
+ceph-deploy config push [HOST] [HOST...]
 
-ceph-deploy pull [HOST] [HOST...]
+ceph-deploy config pull [HOST] [HOST...]
 ```
 这里的 [HOST] 是节点主机名，将到这里推送或拉取配置文件。
 
