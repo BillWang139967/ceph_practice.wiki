@@ -1,5 +1,6 @@
 ## ceph 块存储
 
+从 Ceph Hammer 版本开始，Ceph 只会默认地创建 rbd 存储池，下面的操作就是在 rbd 存储池中操作
 <!-- vim-markdown-toc GFM -->
 * [1 客户端机器上安装 ceph 环境](#1-客户端机器上安装-ceph-环境)
 * [2 创建 client 用户](#2-创建-client-用户)
