@@ -14,4 +14,16 @@ sudo ceph osd tree
 systemctl restart ceph-osd@0
 systemctl restart ceph-osd@1
 ```
+## 设置副本数
+
+ceph 设置副本数是对 pool 池进行设置，ceph 安装后默认创建了 rbd 池
+
+### 查看存储池信息
+```
+ceph osd dump |grep pool
+```
+### 调整POOL副本
+```
+ceph osd pool set rbd size 2
+```
 
