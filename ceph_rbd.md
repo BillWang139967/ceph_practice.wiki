@@ -37,7 +37,7 @@ rbd create rbd1 --size 10240 --image-feature layering --name client.rbd
 rbd ls --name client.rbd
 rbd info rbd1 --name client.rbd
 ```
-注：创建 rbd 的时候，需要设置镜像特性 (Linux kernel 3.10 只支持 layering)，否则映射块设备的时候会报错 (rbd sysfs write failed)
+注：创建 rbd 的时候，需要设置镜像特性为 layering (Linux kernel 3.10 只支持 layering)，否则映射块设备的时候会报错 (rbd sysfs write failed)
 
 镜像特性如下
 > * layering: 支持分层
@@ -51,7 +51,7 @@ rbd info rbd1 --name client.rbd
 ### 4 映射块设备
 
 ```
-rbd map rbd2 --name client.rbd
+rbd map rbd1 --name client.rbd
 ```
 
 ### 5 检查被映射的设备
