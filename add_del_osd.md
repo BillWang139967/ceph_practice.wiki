@@ -127,28 +127,34 @@ Warning 删除 OSD 时不要让集群达到 full ratio 值，删除 OSD 可能�
 ### 2.1 把 OSD 踢出集群
 
 删除 OSD 前，它通常是 up 且 in 的，要先把它踢出集群，以使 Ceph 启动重新均衡、把数据拷贝到其他 OSD 。
-
+```
 ceph osd out {osd-num}
+```
 观察数据迁移
 
 一旦把 OSD 踢出（ out ）集群， Ceph 就会开始重新均衡集群、把归置组迁出将删除的 OSD 。你可以用 ceph 工具观察此过程。
 
 ceph -w
+
 你会看到归置组状态从 active+clean 变为 active, some degraded objects 、迁移完成后最终回到 active+clean 状态。（ Ctrl-c 中止）
 
 Note 有时候，（通常是只有几台主机的“小”集群，比如小型测试集群）拿出（ out ）某个 OSD 可能会使 CRUSH 进入临界状态，这时某些 PG 一直卡在 active+remapped 状态。如果遇到了这种情况，你应该把此 OSD 标记为 in ，用这个命令：
+
 ``ceph osd in {osd-num}``
+
 等回到最初的状态后，把它的权重设置为 0 ，而不是标记为 out ，用此命令：
 
 ``ceph osd crush reweight osd.{osd-num} 0``
+
 执行后，你可以观察数据迁移过程，应该可以正常结束。把某一 OSD 标记为 out 和权重改为 0 的区别在于，前者，包含此 OSD 的桶、其权重没变；而后一种情况下，桶的权重变了（降低了此 OSD 的权重）。某些情况下， reweight 命令更适合“小”集群。
 
 ### 2.2 停止 OSD
 
 把 OSD 踢出集群后，它可能仍在运行，就是说其状态为 up 且 out 。删除前要先停止 OSD 进程。
-
+```
 ssh {osd-host}
 sudo /etc/init.d/ceph stop osd.{osd-num}
+```
 停止 OSD 后，状态变为 down 。
 
 ### 2.3 删除 OSD
@@ -156,11 +162,13 @@ sudo /etc/init.d/ceph stop osd.{osd-num}
 此步骤依次把一个 OSD 移出集群 CRUSH 图、删除认证密钥、删除 OSD 图条目、删除 ceph.conf 条目。如果主机有多个硬盘，每个硬盘对应的 OSD 都得重复此步骤。
 
 删除 CRUSH 图的对应 OSD 条目，它就不再接收数据了。你也可以反编译 CRUSH 图、删除 device 列表条目、删除对应的 host 桶条目或删除 host 桶（如果它在 CRUSH 图里，而且你想删除主机），重编译 CRUSH 图并应用它。详情参见删除 OSD 。
-
+```
 ceph osd crush remove {name}
+```
 删除 OSD 认证密钥：
-
+```
 ceph auth del osd.{osd-num}
+```
 ceph-{osd-num} 路径里的 ceph 值是 $cluster-$id ，如果集群名字不是 ceph ，这里要更改。
 
 删除 OSD 。
@@ -170,12 +178,14 @@ ceph osd rm {osd-num}
 ceph osd rm 1
 ```
 登录到保存 ceph.conf 主拷贝的主机。
-
+```
 ssh {admin-host}
 cd /etc/ceph
 vim ceph.conf
+```
 从 ceph.conf 配置文件里删除对应条目。
-
+```
 [osd.1]
         host = {hostname}
+```
 从保存 ceph.conf 主拷贝的主机，把更新过的 ceph.conf 拷贝到集群其他主机的 /etc/ceph 目录下。
